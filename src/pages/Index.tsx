@@ -1,12 +1,39 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useEffect } from "react";
+import Navigation from "@/components/Navigation";
+import HeroSection from "@/components/HeroSection";
+import AboutSection from "@/components/AboutSection";
+import ExpertiseSection from "@/components/ExpertiseSection";
+import WhyChooseSection from "@/components/WhyChooseSection";
+import PortfolioSection from "@/components/PortfolioSection";
+import NetworkSection from "@/components/NetworkSection";
+import ApproachSection from "@/components/ApproachSection";
+import TeamSection from "@/components/TeamSection";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
 
 const Index = () => {
+  useEffect(() => {
+    // Enable smooth scrolling
+    document.documentElement.style.scrollBehavior = "smooth";
+    
+    return () => {
+      document.documentElement.style.scrollBehavior = "auto";
+    };
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Navigation />
+      <HeroSection />
+      <AboutSection />
+      <ExpertiseSection />
+      <WhyChooseSection />
+      <PortfolioSection />
+      <NetworkSection />
+      <ApproachSection />
+      <TeamSection />
+      <ContactSection />
+      <Footer />
     </div>
   );
 };
