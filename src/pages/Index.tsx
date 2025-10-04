@@ -5,7 +5,6 @@ import AboutSection from "@/components/AboutSection";
 import ExpertiseSection from "@/components/ExpertiseSection";
 import WhyChooseSection from "@/components/WhyChooseSection";
 import PortfolioSection from "@/components/PortfolioSection";
-import NetworkSection from "@/components/NetworkSection";
 import ApproachSection from "@/components/ApproachSection";
 import TeamSection from "@/components/TeamSection";
 import ContactSection from "@/components/ContactSection";
@@ -27,9 +26,8 @@ const Index = () => {
       <HeroSection />
       <AboutSection />
       <ExpertiseSection />
-      <WhyChooseSection />
       <PortfolioSection />
-      <NetworkSection />
+      <WhyChooseSection />
       <ApproachSection />
       <TeamSection />
       <ContactSection />

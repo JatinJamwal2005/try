@@ -17,10 +17,9 @@ const Navigation = () => {
 
   const navItems = [
     { label: "About", href: "#about" },
-    { label: "Expertise", href: "#expertise" },
-    { label: "Portfolio", href: "#portfolio" },
+    { label: "Services", href: "#expertise" },
+    { label: "Trusted By", href: "#portfolio" },
     { label: "Team", href: "#team" },
-    { label: "Contact", href: "#contact" },
   ];
 
   return (
@@ -52,7 +51,13 @@ const Navigation = () => {
                 {item.label}
               </a>
             ))}
-            <Button variant="cta" size="lg">
+            <Button 
+              variant="cta" 
+              size="lg"
+              onClick={() => {
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
               Let's Connect
             </Button>
           </div>
@@ -70,7 +75,7 @@ const Navigation = () => {
       {/* Mobile Menu */}
       <div
         className={cn(
-          "md:hidden fixed inset-x-0 bg-background/95 backdrop-blur-lg shadow-xl transition-all duration-300 transform",
+          "md:hidden fixed inset-x-0 top-20 bg-background/95 backdrop-blur-lg shadow-xl transition-all duration-300 transform z-40",
           isMobileMenuOpen
             ? "translate-y-0 opacity-100"
             : "-translate-y-full opacity-0 pointer-events-none"
@@ -82,12 +87,20 @@ const Navigation = () => {
               key={item.label}
               href={item.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block text-foreground/80 hover:text-accent transition-colors duration-300 font-medium py-2"
+              className="block text-foreground/80 hover:text-accent transition-colors duration-300 font-medium py-3 text-center"
             >
               {item.label}
             </a>
           ))}
-          <Button variant="cta" size="lg" className="w-full">
+          <Button 
+            variant="cta" 
+            size="lg" 
+            className="w-full mt-4"
+            onClick={() => {
+              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+              setIsMobileMenuOpen(false);
+            }}
+          >
             Let's Connect
           </Button>
         </div>

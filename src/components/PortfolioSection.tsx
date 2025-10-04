@@ -1,123 +1,74 @@
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
-
 const PortfolioSection = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  
-  const projects = [
+  const clients = [
     {
-      title: "QSR Outlets",
-      description: "End-to-end fit-outs with efficient rollout timelines",
-      image: "/api/placeholder/600/400",
-      location: "Multiple Cities",
-      color: "from-orange-400 to-red-500",
+      name: "Gynoveda",
+      logo: "https://via.placeholder.com/150x80/4F46E5/FFFFFF?text=Gynoveda",
+      description: "Women's health and wellness brand"
     },
     {
-      title: "Retail Stores",
-      description: "Design + Development + Execution for fashion & lifestyle brands",
-      image: "/api/placeholder/600/400",
-      location: "Bangalore, Mumbai",
-      color: "from-blue-400 to-purple-500",
+      name: "Mokobara",
+      logo: "https://via.placeholder.com/150x80/059669/FFFFFF?text=Mokobara",
+      description: "Luggage and travel accessories"
     },
     {
-      title: "Kiosks",
-      description: "Smart, compact, and brand-focused designs for malls & high-footfall areas",
-      image: "/api/placeholder/600/400",
-      location: "Pan India",
-      color: "from-green-400 to-teal-500",
+      name: "Apollo Pharmacy",
+      logo: "https://via.placeholder.com/150x80/DC2626/FFFFFF?text=Apollo",
+      description: "Healthcare and pharmacy chain"
     },
     {
-      title: "Events & Activations",
-      description: "Brand promotions and launches across major cities",
-      image: "/api/placeholder/600/400",
-      location: "Delhi, Hyderabad",
-      color: "from-pink-400 to-rose-500",
+      name: "MyOP",
+      logo: "https://via.placeholder.com/150x80/7C3AED/FFFFFF?text=MyOP",
+      description: "Optical and eyewear solutions"
     },
     {
-      title: "Residential Projects",
-      description: "Premium and functional interiors",
-      image: "/api/placeholder/600/400",
-      location: "Bangalore",
-      color: "from-indigo-400 to-blue-500",
+      name: "Solethreads",
+      logo: "https://via.placeholder.com/150x80/F59E0B/FFFFFF?text=Solethreads",
+      description: "Footwear and lifestyle brand"
+    },
+    {
+      name: "Blissclub",
+      logo: "https://via.placeholder.com/150x80/EC4899/FFFFFF?text=Blissclub",
+      description: "Women's activewear and lifestyle"
     },
   ];
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % projects.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + projects.length) % projects.length);
-  };
-
   return (
-    <section id="portfolio" className="py-20 md:py-32 bg-background">
+    <section id="portfolio" className="py-16 md:py-20 lg:py-32 bg-background">
       <div className="container mx-auto px-4">
         {/* Section Title */}
-        <div className="text-center mb-16 animate-fade-up">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4">
-            Our Previous Work
+        <div className="text-center mb-12 md:mb-16 animate-fade-up">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4">
+            Trusted By
           </h2>
-          <p className="text-xl text-muted-foreground">
-            Projects we've delivered successfully
+          <p className="text-base md:text-lg lg:text-xl text-muted-foreground px-2">
+            We've worked with leading retail brands, QSR outlets, fashion & lifestyle companies, and luxury spaces. Partnering with 10+ renowned agencies, we bring the right mix of expertise and local presence to every project.
           </p>
           <div className="section-divider"></div>
         </div>
 
-        {/* Carousel */}
-        <div className="max-w-5xl mx-auto">
-          <div className="relative">
-            {/* Main Slide */}
-            <div className="relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl">
+        {/* Client Logos Grid */}
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6 lg:gap-8">
+            {clients.map((client, index) => (
               <div
-                className={`absolute inset-0 bg-gradient-to-br ${projects[currentSlide].color} opacity-90`}
-              ></div>
-              <div className="relative z-10 h-full flex flex-col justify-end p-8 md:p-12 text-white">
-                <div className="flex items-center gap-2 mb-4">
-                  <MapPin className="w-5 h-5" />
-                  <span className="text-sm font-medium">{projects[currentSlide].location}</span>
+                key={index}
+                className="bg-card p-4 md:p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 animate-fade-up flex flex-col items-center justify-center"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <div className="w-16 h-12 md:w-24 md:h-16 mb-3 md:mb-4 flex items-center justify-center">
+                  <img
+                    src={client.logo}
+                    alt={client.name}
+                    className="max-w-full max-h-full object-contain"
+                  />
                 </div>
-                <h3 className="text-3xl md:text-4xl font-bold mb-3">
-                  {projects[currentSlide].title}
+                <h3 className="text-xs md:text-sm font-semibold text-foreground text-center mb-1">
+                  {client.name}
                 </h3>
-                <p className="text-lg md:text-xl text-white/90">
-                  {projects[currentSlide].description}
+                <p className="text-xs text-muted-foreground text-center leading-tight">
+                  {client.description}
                 </p>
               </div>
-            </div>
-
-            {/* Navigation Buttons */}
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={prevSlide}
-              className="absolute left-4 top-1/2 -translate-y-1/2 bg-background/90 backdrop-blur-sm"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={nextSlide}
-              className="absolute right-4 top-1/2 -translate-y-1/2 bg-background/90 backdrop-blur-sm"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </Button>
-          </div>
-
-          {/* Dots Indicator */}
-          <div className="flex justify-center gap-2 mt-8">
-            {projects.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentSlide(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  index === currentSlide
-                    ? "w-8 bg-accent"
-                    : "bg-muted hover:bg-muted-foreground/50"
-                }`}
-              />
             ))}
           </div>
         </div>
